@@ -42,4 +42,92 @@ document.addEventListener("pointermove", (event) => {
     event.clientY + "px"
   );
 });
+/* SHINOBI 007 — 100 WALLPAPERS */
 
+const gallery = document.getElementById("wallpaper-gallery-grid");
+
+if (gallery) {
+  const categories = [
+    { id: "sky", name: "Céleste", count: 20 },
+    { id: "nature", name: "Nature", count: 20 },
+    { id: "future", name: "Futuriste", count: 20 },
+    { id: "anime", name: "Anime", count: 20 },
+    { id: "fantasy", name: "Fantastique", count: 20 }
+  ];
+
+  const wallpapers = [];
+
+  categories.forEach(category => {
+    for (let i = 1; i <= category.count; i++) {
+      const number = String(
+        (categories.indexOf(category) * 20) + i
+      ).padStart(3, "0");
+
+      wallpapers.push({
+        number,
+        category: category.id,
+        name: `${category.name} — ${i}`,
+        image: `wallpapers/fond-${number}.jpg`
+      });
+    }
+  });
+
+  function displayWallpapers(items) {
+    gallery.innerHTML = "";
+
+    items.forEach(item => {
+      const card = document.createElement("article");
+      card.className = "wallpaper-card";
+
+      const image = document.createElement("img");
+      image.src = item.image;
+      image.alt = item.name;
+      image.loading = "lazy";
+
+      const placeholder = document.createElement("div");
+      placeholder.className = "wallpaper-placeholder";
+      placeholder.textContent = `${item.name} — Image à ajouter`;
+
+      image.onerror = () => {
+        image.replaceWith(placeholder);
+      };
+
+      const title = document.createElement("p");
+      title.textContent = item.name;
+
+      card.append(image, title);
+      gallery.appendChild(card);
+    });
+  }
+
+  displayWallpapers(wallpapers);
+
+  document.querySelectorAll(".gallery-filter").forEach(button => {
+    button.addEventListener("click", () => {
+      document.querySelectorAll(".gallery-filter")
+        .forEach(b => b.classList.remove("active"));
+
+      button.classList.add("active");
+
+      const category = button.dataset.category;
+
+      const filtered = category === "all"
+        ? wallpapers
+        : wallpapers.filter(w => w.category === category);
+
+      displayWallpapers(filtered);
+    });
+  });
+
+  const search = document.getElementById("wallpaper-search");
+
+  search.addEventListener("input", () => {
+    const query = search.value.toLowerCase();
+
+    const filtered = wallpapers.filter(w =>
+      w.name.toLowerCase().includes(query)
+    );
+
+    displayWallpapers(filtered);
+  });
+}
