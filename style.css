@@ -629,3 +629,27 @@ body::after {
     scroll-behavior: auto !important;
   }
 }
+
+/* Poussières et pollen lumineux */
+
+.nature-mote {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #d7f5d9;
+  box-shadow: 0 0 12px rgba(190,255,210,.8);
+  opacity: .5;
+  animation: natureFloat 12s ease-in-out infinite alternate;
+}
+
+@keyframes natureFloat {
+  from {
+    transform: translate3d(0, 0, 0);
+    opacity: .15;
+  }
+  to {
+    transform: translate3d(22px, -55px, 0);
+    opacity: .8;
+  }
+}
