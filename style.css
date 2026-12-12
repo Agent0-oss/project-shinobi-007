@@ -1,119 +1,216 @@
 
-/* =====================================
-   SHINOBI 007 — MAGIC ANIME BACKGROUND
-   ===================================== */
+/* =========================================
+   SHINOBI 007 — MAIN DESIGN
+   Hogwarts × Anime × Secret Agency
+========================================= */
 
 :root {
-  --emerald: #00d68b;
-  --gold: #c5a45b;
-  --dark: #030805;
-  --text: #e8f5ed;
+  --bg: #050907;
+  --panel: #0b1711;
+  --panel-light: #10251a;
+  --green: #00c982;
+  --green-light: #83ffd0;
+  --gold: #c5a45e;
+  --white: #e9f4ed;
+  --muted: #9aafa2;
+  --border: rgba(0, 201, 130, .25);
 }
 
-/* Fond principal */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+}
+
 body {
-  background:
-    radial-gradient(ellipse at 50% 0%, #123d2b 0%, transparent 55%),
-    linear-gradient(135deg, #020403, #07180f, #020403);
-  background-attachment: fixed;
-  color: var(--text);
-  overflow-x: hidden;
-  position: relative;
+  margin: 0;
+  min-height: 100vh;
+  color: var(--white);
+  font-family: Georgia, serif;
+  background: transparent;
+  line-height: 1.6;
 }
 
-/* Couche magique animée */
-body::before {
-  content: "";
-  position: fixed;
-  inset: -50%;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(circle, rgba(0,214,139,.12) 1px, transparent 3px),
-    radial-gradient(circle, rgba(197,164,91,.12) 1px, transparent 3px);
-  background-size: 90px 90px, 130px 130px;
-  animation: magicDrift 35s linear infinite;
+/* TITRES */
+
+h1, h2, h3, h4 {
+  color: var(--green-light);
+  letter-spacing: 1px;
+  line-height: 1.3;
 }
 
-@keyframes magicDrift {
-  from {
-    transform: translate(0, 0) rotate(0deg);
-  }
-  to {
-    transform: translate(100px, 100px) rotate(12deg);
-  }
+h1 {
+  font-size: clamp(2rem, 5vw, 3.8rem);
 }
 
-/* Halo lumineux */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse at 15% 20%, rgba(0,214,139,.10), transparent 35%),
-    radial-gradient(ellipse at 85% 75%, rgba(197,164,91,.08), transparent 35%);
-  animation: magicalGlow 8s ease-in-out infinite alternate;
+h2 {
+  font-size: 1.8rem;
 }
 
-@keyframes magicalGlow {
-  from { opacity: .4; }
-  to { opacity: 1; }
+p {
+  color: var(--muted);
 }
 
-/* Titres */
-h1, h2, h3 {
-  color: var(--emerald);
-  text-shadow: 0 0 14px rgba(0,214,139,.4);
-}
+/* LIENS */
 
-/* Cartes */
-.card, .panel, .dashboard-card {
-  background: rgba(5, 17, 11, .82);
-  border: 1px solid rgba(0,214,139,.25);
-  border-radius: 15px;
-  backdrop-filter: blur(10px);
-  transition: transform .3s, box-shadow .3s, border-color .3s;
-}
-
-.card:hover, .dashboard-card:hover {
-  transform: translateY(-6px);
-  border-color: var(--emerald);
-  box-shadow: 0 0 25px rgba(0,214,139,.2);
-}
-
-/* Boutons */
-button {
-  background: linear-gradient(135deg, #075b3b, #031b11);
-  color: white;
-  border: 1px solid var(--emerald);
-  border-radius: 8px;
-  transition: .3s;
-}
-
-button:hover {
-  box-shadow: 0 0 18px rgba(0,214,139,.5);
-  transform: scale(1.03);
-}
-
-/* Liens */
 a {
-  color: #65ffc0;
-  transition: .3s;
+  color: var(--green-light);
+  text-decoration: none;
+  transition: .3s ease;
 }
 
 a:hover {
   color: var(--gold);
-  text-shadow: 0 0 10px var(--gold);
 }
 
-/* Animation douce */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: .01ms !important;
+/* NAVIGATION */
+
+nav, .sidebar {
+  background: rgba(4, 15, 9, .92);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(15px);
+}
+
+nav a, .sidebar a {
+  display: block;
+  padding: 10px 14px;
+  border-radius: 8px;
+  transition: .25s ease;
+}
+
+nav a:hover, .sidebar a:hover {
+  background: rgba(0, 201, 130, .12);
+  box-shadow: inset 3px 0 var(--green);
+}
+
+/* CARTES */
+
+.card,
+.panel,
+.dashboard-card,
+.anime-card,
+.tool-card,
+.app-card,
+.stat-card {
+  background: linear-gradient(
+    145deg,
+    rgba(15, 38, 25, .94),
+    rgba(5, 15, 9, .94)
+  );
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: 0 8px 25px rgba(0,0,0,.3);
+  transition: .3s ease;
+}
+
+.card:hover,
+.dashboard-card:hover,
+.anime-card:hover,
+.tool-card:hover,
+.app-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--green);
+  box-shadow: 0 0 25px rgba(0,201,130,.18);
+}
+
+/* BOUTONS */
+
+button, .button {
+  background: linear-gradient(135deg, #08764d, #06331f);
+  color: var(--white);
+  border: 1px solid var(--green);
+  border-radius: 9px;
+  padding: 11px 18px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: .3s ease;
+}
+
+button:hover, .button:hover {
+  background: #0a9961;
+  box-shadow: 0 0 18px rgba(0,201,130,.3);
+  transform: translateY(-2px);
+}
+
+/* CHAMPS */
+
+input, textarea, select {
+  width: 100%;
+  background: rgba(3, 12, 7, .9);
+  color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  font-family: inherit;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--green);
+  box-shadow: 0 0 12px rgba(0,201,130,.2);
+}
+
+/* IMAGES */
+
+img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+/* BADGES ET DÉTAILS */
+
+.badge, .tag {
+  display: inline-block;
+  color: var(--gold);
+  border: 1px solid rgba(197,164,94,.4);
+  border-radius: 20px;
+  padding: 4px 11px;
+  font-size: .85rem;
+}
+
+/* SÉPARATEURS */
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 25px 0;
+}
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar {
+  width: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #030805;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #087c53;
+  border-radius: 10px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+  h1 {
+    font-size: 2rem;
+  }
+
+  .card,
+  .panel,
+  .dashboard-card {
+    padding: 15px;
+  }
+
+  nav a, .sidebar a {
+    padding: 9px;
   }
 }
 
