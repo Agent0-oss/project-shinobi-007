@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PROJECT SHINOBI 007</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  color: #eafff3;
+  background:
+    radial-gradient(circle at top, #174b35, #050908 65%);
+}
+
+header {
+  padding: 22px 7%;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  border-bottom: 1px solid #176b48;
+  color: #55e6a0;
+  letter-spacing: 2px;
+  font-size: 12px;
+}
+
+main {
+  max-width: 1000px;
+  margin: 75px auto;
+  padding: 25px;
+}
+
+.tag {
+  color: #55e6a0;
+  letter-spacing: 5px;
+  font-size: 12px;
+}
+
+h1 {
+  font-size: clamp(38px, 8vw, 76px);
+  margin: 15px 0;
+}
+
+h1 span {
+  color: #55e6a0;
+}
+
+.subtitle {
+  color: #a7c7b5;
+  letter-spacing: 2px;
+}
+
+.status {
+  color: #55e6a0;
+  margin: 35px 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+}
+
+a {
+  display: block;
+  text-decoration: none;
+  color: #eafff3;
+  background: #0b1711;
+  border: 1px solid #176b48;
+  padding: 23px;
+  transition: .2s;
+}
+
+a:hover {
+  transform: translateY(-4px);
+  border-color: #55e6a0;
+  background: #10251a;
+}
+
+a strong {
+  display: block;
+  color: #55e6a0;
+  margin-bottom: 9px;
+}
+
+footer {
+  margin-top: 65px;
+  color: #638574;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div>MI6 // SHINOBI DIVISION</div>
+  <div>CLASSIFIED // 007</div>
+</header>
+
+<main>
+
+  <div class="tag">TOP SECRET — PERSONNEL ACCESS</div>
+
+  <h1>PROJECT <span>SHINOBI</span></h1>
+
+  <p class="subtitle">
+    ANIME • CINEMA • MUSIC • CREATION
+  </p>
+
+  <div class="status">
+    ● SYSTEM ONLINE — <span id="clock"></span>
+  </div>
+
+  <section class="grid">
+
+    <a href="https://opentoonz.github.io/e/" target="_blank">
+      <strong>01 // ANIMATION</strong>
+      OpenToonz
+    </a>
+
+    <a href="https://www.blender.org/" target="_blank">
+      <strong>02 // 3D STUDIO</strong>
+      Blender
+    </a>
+
+    <a href="https://www.bandlab.com/" target="_blank">
+      <strong>03 // MUSIC LAB</strong>
+      BandLab
+    </a>
+
+    <a href="https://github.com/" target="_blank">
+      <strong>04 // DEVELOPMENT</strong>
+      GitHub
+    </a>
+
+    <a href="https://www.youtube.com/" target="_blank">
+      <strong>05 // ARCHIVES</strong>
+      YouTube
+    </a>
+
+    <a href="https://clipchamp.com/" target="_blank">
+      <strong>06 // VIDEO EDITING</strong>
+      Clipchamp
+    </a>
+
+  </section>
+
+  <footer>
+    MI6 SPECIAL PROJECTS // SHINOBI 007
+  </footer>
+
+</main>
+
+<script>
+function updateClock() {
+  document.getElementById("clock").textContent =
+    new Date().toLocaleTimeString("fr-FR");
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+</script>
+
+</body>
+</html>
