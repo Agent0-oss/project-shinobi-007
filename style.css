@@ -468,3 +468,164 @@ button:hover,
     opacity: 0.9;
   }
 }
+
+/* =========================================
+   SHINOBI 007 — CINEMATIC NATURE
+   Anime sky + enchanted landscapes
+========================================= */
+
+:root {
+  --sky-blue: #79baff;
+  --sky-pink: #f3a5c8;
+  --sky-purple: #9278d8;
+  --forest-green: #55b88a;
+}
+
+/* Ciel vivant */
+
+.background-effects {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse at 15% 15%,
+      rgba(103, 172, 255, .24), transparent 40%),
+    radial-gradient(ellipse at 80% 25%,
+      rgba(235, 137, 194, .20), transparent 42%),
+    radial-gradient(ellipse at 50% 100%,
+      rgba(57, 153, 125, .17), transparent 48%);
+}
+
+/* Nuages lumineux */
+
+.background-effects::before,
+.background-effects::after {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 20% 35%,
+      rgba(255,255,255,.13), transparent 24%),
+    radial-gradient(ellipse at 65% 25%,
+      rgba(255,190,220,.12), transparent 25%),
+    radial-gradient(ellipse at 80% 65%,
+      rgba(135,190,255,.12), transparent 28%);
+  filter: blur(28px);
+  animation: cloudDrift 35s ease-in-out infinite alternate;
+}
+
+.background-effects::after {
+  opacity: .6;
+  animation-duration: 48s;
+  animation-direction: alternate-reverse;
+}
+
+@keyframes cloudDrift {
+  from { transform: translateX(-3%) translateY(1%); }
+  to   { transform: translateX(3%) translateY(-2%); }
+}
+
+/* Étoiles */
+
+.particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #e8f4ff;
+  box-shadow: 0 0 10px #b8dcff;
+  animation: starFloat 7s ease-in-out infinite alternate;
+}
+
+@keyframes starFloat {
+  from {
+    opacity: .2;
+    transform: translateY(0) scale(.7);
+  }
+  to {
+    opacity: .95;
+    transform: translateY(-24px) scale(1.3);
+  }
+}
+
+/* Lumière du soleil */
+
+.background-effects .sun-glow {
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  left: 50%;
+  top: 28%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle,
+    rgba(255,218,191,.22),
+    rgba(235,155,205,.08) 45%,
+    transparent 72%);
+  filter: blur(12px);
+  animation: sunPulse 9s ease-in-out infinite alternate;
+}
+
+@keyframes sunPulse {
+  from { opacity: .45; transform: translate(-50%,-50%) scale(.9); }
+  to   { opacity: .9; transform: translate(-50%,-50%) scale(1.12); }
+}
+
+/* Ambiance forêt */
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    linear-gradient(
+      180deg,
+      transparent 55%,
+      rgba(12, 35, 38, .20) 100%
+    );
+}
+
+/* Panneaux comme du verre */
+
+.panel,
+.item-card,
+.music-player {
+  background: rgba(15, 25, 48, .62);
+  border: 1px solid rgba(205, 225, 255, .18);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 12px 40px rgba(0,0,0,.2);
+}
+
+/* Apparition douce des sections */
+
+.panel.active {
+  animation: cinematicAppear .7s ease both;
+}
+
+@keyframes cinematicAppear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Accessibilité : réduire les animations si nécessaire */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
