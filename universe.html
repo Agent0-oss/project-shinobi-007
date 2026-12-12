@@ -1,54 +1,47 @@
-https://Agent0-oss.github.io/project-shinobi-007/universe.html
 
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#050807">
+  <meta name="description" content="SHINOBI 007 - Personal Creative Universe">
   <title>PROJECT SHINOBI // 007</title>
 
+  <!-- STYLES -->
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="magic-background.css">
 </head>
 
-<link rel="stylesheet" href="magic-background.css">
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#050807">
-  <title>PROJECT SHINOBI // 007</title>
-  <link rel="stylesheet" href="style.css">
-</head><!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#050807">
-  <title>PROJECT SHINOBI // 007</title>
-
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="magic-background.css">
-</head>
 <body>
-<link rel="stylesheet" href="magic-background.css">
-<body>
-<script src="app.js"></script>
-<script src="magic-effects.js"></script>
-</body>
-</html>
 
+<!-- PARTICULES ET AMBIANCE -->
+<div class="shinobi-background" aria-hidden="true">
+  <div class="shinobi-light light-one"></div>
+  <div class="shinobi-light light-two"></div>
+  <div class="shinobi-grid"></div>
+</div>
+
+<!-- BARRE SUPÉRIEURE -->
 <header class="topbar">
-  <a class="brand" href="#home">SHINOBI <span>// 007</span></a>
+  <a class="brand" href="#home">
+    SHINOBI <span>// 007</span>
+  </a>
+
   <div class="top-actions">
     <span class="system-status">● SYSTEM ONLINE</span>
-    <button id="fullscreenBtn" class="small-btn" type="button">⛶ Plein écran</button>
+    <button id="fullscreenBtn" class="small-btn" type="button">
+      ⛶ Plein écran
+    </button>
   </div>
 </header>
 
 <div class="layout">
+
+  <!-- MENU LATÉRAL -->
   <aside class="sidebar">
     <p class="side-label">MAIN MENU</p>
+
     <nav id="navigation">
       <a href="#home" class="nav-link active">⌂ Accueil</a>
       <a href="#portfolio" class="nav-link">🎨 Portfolio</a>
@@ -59,18 +52,28 @@ https://Agent0-oss.github.io/project-shinobi-007/universe.html
       <a href="#notes" class="nav-link">✎ Bloc-notes</a>
       <a href="#settings" class="nav-link">⚙ Paramètres</a>
     </nav>
+
     <div class="sidebar-bottom">
       <span>PERSONAL CREATIVE SPACE</span>
-      <small>VERSION 2.0</small>
+      <small>VERSION 3.0</small>
     </div>
   </aside>
 
+  <!-- CONTENU PRINCIPAL -->
   <main>
+
+    <!-- ACCUEIL -->
     <section id="home" class="page-section">
       <div class="hero">
         <div class="eyebrow">WELCOME TO YOUR UNIVERSE</div>
-        <h1>PROJECT<br><span>SHINOBI</span></h1>
+
+        <h1>
+          PROJECT<br>
+          <span>SHINOBI</span>
+        </h1>
+
         <p>Anime · Cinema · Art · Music · Creation</p>
+
         <div id="clock" class="clock">00:00:00</div>
         <div id="date" class="muted"></div>
       </div>
@@ -80,46 +83,80 @@ https://Agent0-oss.github.io/project-shinobi-007/universe.html
           <div class="eyebrow">YOUR CONTROL CENTER</div>
           <h2>MY UNIVERSE</h2>
         </div>
-        <input id="searchInput" class="search" type="search"
-          placeholder="Rechercher un espace..." aria-label="Rechercher un espace">
+
+        <input
+          id="searchInput"
+          class="search"
+          type="search"
+          placeholder="Rechercher un espace..."
+          aria-label="Rechercher un espace">
       </div>
 
       <div class="dashboard-grid" id="dashboardGrid">
-        <a class="feature-card" data-search="portfolio dessin art galerie" href="#portfolio">
-          <span class="feature-icon">🎨</span><h3>PORTFOLIO</h3>
+
+        <a class="feature-card"
+           data-search="portfolio dessin art galerie"
+           href="#portfolio">
+          <span class="feature-icon">🎨</span>
+          <h3>PORTFOLIO</h3>
           <p>Présente tes dessins et tes créations.</p>
           <span class="card-arrow">OPEN →</span>
         </a>
-        <a class="feature-card" data-search="studio film animation cinéma projet" href="#studio">
-          <span class="feature-icon">🎬</span><h3>CREATIVE STUDIO</h3>
+
+        <a class="feature-card"
+           data-search="studio film animation cinéma projet"
+           href="#studio">
+          <span class="feature-icon">🎬</span>
+          <h3>CREATIVE STUDIO</h3>
           <p>Organise tes projets de films et d'animation.</p>
           <span class="card-arrow">OPEN →</span>
         </a>
-        <a class="feature-card" data-search="anime bibliothèque collection" href="#anime">
-          <span class="feature-icon">⛩️</span><h3>ANIME LIBRARY</h3>
+
+        <a class="feature-card"
+           data-search="anime bibliothèque collection"
+           href="#anime">
+          <span class="feature-icon">⛩️</span>
+          <h3>ANIME LIBRARY</h3>
           <p>Constitue ta collection personnelle.</p>
           <span class="card-arrow">OPEN →</span>
         </a>
-        <a class="feature-card" data-search="musique audio music" href="#music">
-          <span class="feature-icon">♫</span><h3>MUSIC ROOM</h3>
+
+        <a class="feature-card"
+           data-search="musique audio music"
+           href="#music">
+          <span class="feature-icon">♫</span>
+          <h3>MUSIC ROOM</h3>
           <p>Écoute tes fichiers audio locaux.</p>
           <span class="card-arrow">OPEN →</span>
         </a>
-        <a class="feature-card" data-search="wallpaper fond écran image" href="#wallpapers">
-          <span class="feature-icon">▧</span><h3>WALLPAPERS</h3>
+
+        <a class="feature-card"
+           data-search="wallpaper fond écran image"
+           href="#wallpapers">
+          <span class="feature-icon">▧</span>
+          <h3>WALLPAPERS</h3>
           <p>Crée ta galerie de fonds d'écran.</p>
           <span class="card-arrow">OPEN →</span>
         </a>
-        <a class="feature-card" data-search="notes idées écriture" href="#notes">
-          <span class="feature-icon">✎</span><h3>IDEA ARCHIVE</h3>
+
+        <a class="feature-card"
+           data-search="notes idées écriture"
+           href="#notes">
+          <span class="feature-icon">✎</span>
+          <h3>IDEA ARCHIVE</h3>
           <p>Garde tes idées et tes inspirations.</p>
           <span class="card-arrow">OPEN →</span>
         </a>
+
       </div>
 
       <div class="section-heading">
-        <div><div class="eyebrow">QUICK ACCESS</div><h2>CREATIVE TOOLS</h2></div>
+        <div>
+          <div class="eyebrow">QUICK ACCESS</div>
+          <h2>CREATIVE TOOLS</h2>
+        </div>
       </div>
+
       <div class="quick-links">
         <a href="https://opentoonz.github.io/e/" target="_blank" rel="noopener">OpenToonz ↗</a>
         <a href="https://www.blender.org/" target="_blank" rel="noopener">Blender ↗</a>
@@ -130,107 +167,199 @@ https://Agent0-oss.github.io/project-shinobi-007/universe.html
       </div>
     </section>
 
+    <!-- PORTFOLIO -->
     <section id="portfolio" class="page-section">
       <div class="eyebrow">01 // ARTISTIC ARCHIVE</div>
       <h2>MY PORTFOLIO</h2>
       <p class="muted">Importe tes dessins et rassemble tes créations.</p>
+
       <div class="toolbar">
-        <label class="file-button">＋ Ajouter des dessins
+        <label class="file-button">
+          ＋ Ajouter des dessins
           <input id="artInput" type="file" accept="image/*" multiple hidden>
         </label>
         <span id="artCount" class="muted">0 création</span>
       </div>
+
       <div id="artGallery" class="image-grid"></div>
     </section>
 
+    <!-- STUDIO -->
     <section id="studio" class="page-section">
       <div class="eyebrow">02 // FILM & ANIMATION</div>
       <h2>CREATIVE STUDIO</h2>
       <p class="muted">Prépare et suis l'évolution de tes projets.</p>
+
       <form id="projectForm" class="entry-form">
-        <input id="projectName" maxlength="70" placeholder="Nom du projet..." required>
-        <input id="projectDescription" maxlength="180" placeholder="Description du projet...">
-        <button class="primary-btn" type="submit">＋ Créer le projet</button>
+        <input id="projectName" maxlength="70"
+               placeholder="Nom du projet..." required>
+
+        <input id="projectDescription" maxlength="180"
+               placeholder="Description du projet...">
+
+        <button class="primary-btn" type="submit">
+          ＋ Créer le projet
+        </button>
       </form>
+
       <div id="projectList" class="stack-list"></div>
     </section>
 
+    <!-- ANIME LIBRARY -->
     <section id="anime" class="page-section">
       <div class="eyebrow">03 // ANIME COLLECTION</div>
       <h2>ANIME LIBRARY</h2>
       <p class="muted">Construis ton catalogue personnel.</p>
+
       <form id="animeForm" class="entry-form">
-        <input id="animeName" maxlength="80" placeholder="Nom de l'anime..." required>
-        <input id="animeNote" maxlength="120" placeholder="Note ou commentaire...">
-        <button class="primary-btn" type="submit">＋ Ajouter</button>
+        <input id="animeName" maxlength="80"
+               placeholder="Nom de l'anime..." required>
+
+        <input id="animeNote" maxlength="120"
+               placeholder="Note ou commentaire...">
+
+        <button class="primary-btn" type="submit">
+          ＋ Ajouter
+        </button>
       </form>
+
       <div id="animeList" class="stack-list"></div>
     </section>
 
+    <!-- MUSIC ROOM -->
     <section id="music" class="page-section">
       <div class="eyebrow">04 // SOUND ARCHIVE</div>
       <h2>MUSIC ROOM</h2>
       <p class="muted">Choisis un fichier audio présent sur ton Chromebook.</p>
-      <label class="file-button">♫ Choisir des musiques
+
+      <label class="file-button">
+        ♫ Choisir des musiques
         <input id="audioInput" type="file" accept="audio/*" multiple hidden>
       </label>
+
       <div id="audioList" class="stack-list"></div>
+
       <audio id="audioPlayer" controls></audio>
-      <p class="tiny muted">Les fichiers audio ne sont pas envoyés sur GitHub. Ils sont lus depuis ton appareil.</p>
+
+      <p class="tiny muted">
+        Les fichiers audio ne sont pas envoyés sur GitHub.
+        Ils sont lus depuis ton appareil.
+      </p>
     </section>
 
+    <!-- WALLPAPERS -->
     <section id="wallpapers" class="page-section">
       <div class="eyebrow">05 // VISUAL COLLECTION</div>
       <h2>WALLPAPERS</h2>
       <p class="muted">Importe des images et prévisualise-les comme arrière-plan.</p>
-      <label class="file-button">＋ Importer des fonds d'écran
+
+      <label class="file-button">
+        ＋ Importer des fonds d'écran
         <input id="wallpaperInput" type="file" accept="image/*" multiple hidden>
       </label>
+
       <div id="wallpaperGallery" class="image-grid"></div>
-      <button id="clearWallpaper" class="secondary-btn" type="button">Retirer le fond d'écran appliqué</button>
+
+      <button id="clearWallpaper" class="secondary-btn" type="button">
+        Retirer le fond d'écran appliqué
+      </button>
     </section>
 
+    <!-- NOTES -->
     <section id="notes" class="page-section">
       <div class="eyebrow">06 // IDEA ARCHIVE</div>
       <h2>MY NOTEBOOK</h2>
-      <p class="muted">Tes idées sont sauvegardées automatiquement dans ce navigateur.</p>
-      <textarea id="notesArea" class="notes-area" placeholder="Écris ici tes idées, scènes, personnages, inspirations..."></textarea>
+
+      <p class="muted">
+        Tes idées sont sauvegardées automatiquement dans ce navigateur.
+      </p>
+
+      <textarea
+        id="notesArea"
+        class="notes-area"
+        placeholder="Écris ici tes idées, scènes, personnages, inspirations..."></textarea>
+
       <div id="saveStatus" class="tiny muted">Prêt.</div>
     </section>
 
+    <!-- PARAMÈTRES -->
     <section id="settings" class="page-section">
       <div class="eyebrow">07 // SYSTEM SETTINGS</div>
       <h2>PARAMÈTRES</h2>
+
       <div class="settings-card">
         <h3>Couleur d'accentuation</h3>
+
         <div class="color-options">
-          <button class="color-choice" data-color="#00e68a" style="--swatch:#00e68a" aria-label="Vert émeraude"></button>
-          <button class="color-choice" data-color="#48a9ff" style="--swatch:#48a9ff" aria-label="Bleu"></button>
-          <button class="color-choice" data-color="#bd83ff" style="--swatch:#bd83ff" aria-label="Violet"></button>
-          <button class="color-choice" data-color="#ff6565" style="--swatch:#ff6565" aria-label="Rouge"></button>
+          <button class="color-choice"
+                  data-color="#00e68a"
+                  style="--swatch:#00e68a"
+                  aria-label="Vert émeraude"></button>
+
+          <button class="color-choice"
+                  data-color="#48a9ff"
+                  style="--swatch:#48a9ff"
+                  aria-label="Bleu"></button>
+
+          <button class="color-choice"
+                  data-color="#bd83ff"
+                  style="--swatch:#bd83ff"
+                  aria-label="Violet"></button>
+
+          <button class="color-choice"
+                  data-color="#ff6565"
+                  style="--swatch:#ff6565"
+                  aria-label="Rouge"></button>
         </div>
+
         <h3>Apparence</h3>
-        <button id="themeBtn" class="secondary-btn" type="button">Activer / désactiver le thème clair</button>
+        <button id="themeBtn" class="secondary-btn" type="button">
+          Activer / désactiver le thème clair
+        </button>
       </div>
+
       <div class="settings-card">
         <h3>Sauvegarde des données</h3>
-        <p class="muted">Exporte tes projets, ta collection et tes notes dans un fichier JSON.</p>
-        <button id="exportBtn" class="primary-btn" type="button">↓ Exporter mes données</button>
-        <label class="file-button">↑ Importer une sauvegarde
-          <input id="importInput" type="file" accept="application/json,.json" hidden>
+
+        <p class="muted">
+          Exporte tes projets, ta collection et tes notes dans un fichier JSON.
+        </p>
+
+        <button id="exportBtn" class="primary-btn" type="button">
+          ↓ Exporter mes données
+        </button>
+
+        <label class="file-button">
+          ↑ Importer une sauvegarde
+          <input id="importInput" type="file"
+                 accept="application/json,.json" hidden>
         </label>
       </div>
+
       <div class="settings-card danger-zone">
         <h3>Réinitialisation</h3>
-        <p class="muted">Supprime les listes et notes enregistrées dans ce navigateur.</p>
-        <button id="resetBtn" class="danger-btn" type="button">Réinitialiser les données</button>
+
+        <p class="muted">
+          Supprime les listes et notes enregistrées dans ce navigateur.
+        </p>
+
+        <button id="resetBtn" class="danger-btn" type="button">
+          Réinitialiser les données
+        </button>
       </div>
     </section>
 
-    <footer>PROJECT SHINOBI // 007 · PERSONAL CREATIVE UNIVERSE</footer>
+    <footer>
+      PROJECT SHINOBI // 007 · PERSONAL CREATIVE UNIVERSE
+    </footer>
+
   </main>
 </div>
 
+<!-- SCRIPTS : NE PAS SUPPRIMER app.js -->
 <script src="app.js"></script>
+<script src="magic-effects.js"></script>
+
 </body>
 </html>
+
