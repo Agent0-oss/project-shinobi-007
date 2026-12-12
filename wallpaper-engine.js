@@ -1,420 +1,191 @@
 
-(() => {
-  "use strict";
+const wallpaperCategories = [
+  { id: "adventure", name: "Adventure", count: 15 },
+  { id: "dark", name: "Dark & Epic", count: 15 },
+  { id: "magic", name: "Magic & Fantasy", count: 15 },
+  { id: "hero", name: "Heroic", count: 15 },
+  { id: "psychedelic", name: "Psychedelic", count: 10 },
+  { id: "poetic", name: "Poetic Everyday Life", count: 10 },
+  { id: "cinematic", name: "Cinematic", count: 20 }
+];
 
-  const categories = [
-    { id: "adventure", name: "Aventure", count: 15, effect: "wind" },
-    { id: "dark", name: "Sombre et épique", count: 15, effect: "embers" },
-    { id: "magic", name: "Magie et fantasy", count: 15, effect: "magic" },
-    { id: "hero", name: "Héroïque", count: 15, effect: "energy" },
-    { id: "psychedelic", name: "Psychédélique", count: 10, effect: "color" },
-    { id: "poetic", name: "Quotidien poétique", count: 10, effect: "rain" },
-    { id: "cinematic", name: "Cinématique", count: 20, effect: "stars" }
-  ];
+const wallpaperGrid = document.getElementById("wallpaper-gallery-grid");
+const wallpaperSearch = document.getElementById("wallpaper-search");
+const selectedWallpaper = document.getElementById("selected-wallpaper");
 
-  const wallpapers = [];
-  let number = 1;
+let currentCategory = "all";
+let showFavoritesOnly = false;
 
-  categories.forEach(category => {
-    for (let i = 0; i < category.count; i++) {
-      wallpapers.push({
-        id: number,
-        title: `${category.name} ${String(i + 1).padStart(2, "0")}`,
-        category: category.id,
-        effect: category.effect,
-        image: `wallpapers/anime-${String(number).padStart(3, "0")}.jpg`
-      });
-      number++;
-    }
+const favorites = new Set(
+  JSON.parse(localStorage.getItem("shinobi007-favorites") || "[]")
+);
+
+const wallpapers = [];
+let number = 1;
+
+wallpaperCategories.forEach(category => {
+  for (let i = 0; i < category.count; i++) {
+    wallpapers.push({
+      id: `anime-${String(number).padStart(3, "0")}`,
+      image: `wallpapers/anime-${String(number).padStart(3, "0")}.jpg`,
+      category: category.id,
+      categoryName: category.name,
+      title: `${category.name} — Wallpaper ${String(number).padStart(3, "0")}`
+    });
+    number++;
+  }
+});
+
+function saveFavorites() {
+  localStorage.setItem(
+    "shinobi007-favorites",
+    JSON.stringify([...favorites])
+  );
+}
+
+function renderWallpapers() {
+  if (!wallpaperGrid) return;
+
+  const search = wallpaperSearch
+    ? wallpaperSearch.value.toLowerCase().trim()
+    : "";
+
+  const filtered = wallpapers.filter(wallpaper => {
+    const matchesCategory =
+      currentCategory === "all" ||
+      wallpaper.category === currentCategory;
+
+    const matchesSearch =
+      wallpaper.title.toLowerCase().includes(search) ||
+      wallpaper.categoryName.toLowerCase().includes(search);
+
+    const matchesFavorites =
+      !showFavoritesOnly || favorites.has(wallpaper.id);
+
+    return matchesCategory && matchesSearch && matchesFavorites;
   });
 
-  const style = document.createElement("style");
+  wallpaperGrid.innerHTML = "";
 
-  style.textContent = `
-    .anime-gallery-tools {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin: 22px 0;
-    }
+  if (filtered.length === 0) {
+    wallpaperGrid.innerHTML =
+      "<p class='empty-gallery'>Aucun fond d'écran trouvé.</p>";
+    return;
+  }
 
-    .anime-gallery-tools button {
-      padding: 10px 15px;
-      border: 1px solid rgba(255,255,255,.2);
-      border-radius: 12px;
-      background: rgba(20,25,45,.8);
-      color: white;
-      cursor: pointer;
-      transition: .25s;
-    }
+  filtered.forEach(wallpaper => {
+    const card = document.createElement("article");
+    card.className = "wallpaper-card";
 
-    .anime-gallery-tools button:hover,
-    .anime-gallery-tools button.active {
-      border-color: #00e6a0;
-      background: rgba(0,230,160,.2);
-      box-shadow: 0 0 18px rgba(0,230,160,.2);
-    }
+    const image = document.createElement("img");
+    image.src = wallpaper.image;
+    image.alt = wallpaper.title;
+    image.loading = "lazy";
 
-    .anime-wallpaper-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
-      gap: 20px;
-    }
+    image.onerror = () => {
+      image.style.display = "none";
+      card.classList.add("wallpaper-missing");
+      const message = document.createElement("p");
+      message.textContent = "Illustration à ajouter";
+      card.appendChild(message);
+    };
 
-    .anime-wallpaper-card {
-      position: relative;
-      overflow: hidden;
-      border: 1px solid rgba(255,255,255,.15);
-      border-radius: 16px;
-      background: #101323;
-      transition: transform .3s, box-shadow .3s;
-    }
+    const title = document.createElement("h3");
+    title.textContent = wallpaper.title;
 
-    .anime-wallpaper-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 12px 35px rgba(0,0,0,.4);
-    }
-
-    .anime-wallpaper-image {
-      position: relative;
-      aspect-ratio: 16 / 9;
-      overflow: hidden;
-      background: linear-gradient(135deg,#151b35,#33204c);
-    }
-
-    .anime-wallpaper-image img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform .6s;
-    }
-
-    .anime-wallpaper-card:hover img {
-      transform: scale(1.07);
-    }
-
-    .anime-wallpaper-image::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      opacity: .35;
-      background: linear-gradient(120deg,transparent,rgba(255,255,255,.15),transparent);
-      transform: translateX(-120%);
-      animation: animeShimmer 7s infinite;
-    }
-
-    @keyframes animeShimmer {
-      0%,65% { transform: translateX(-120%); }
-      100% { transform: translateX(120%); }
-    }
-
-    .anime-wallpaper-card[data-effect="magic"] {
-      box-shadow: inset 0 0 25px rgba(150,90,255,.2);
-    }
-
-    .anime-wallpaper-card[data-effect="embers"] {
-      box-shadow: inset 0 0 25px rgba(255,90,30,.15);
-    }
-
-    .anime-wallpaper-card[data-effect="energy"] {
-      box-shadow: inset 0 0 25px rgba(0,170,255,.2);
-    }
-
-    .anime-wallpaper-card[data-effect="color"] {
-      box-shadow: inset 0 0 25px rgba(255,60,180,.2);
-    }
-
-    .anime-wallpaper-card[data-effect="stars"] {
-      box-shadow: inset 0 0 25px rgba(120,160,255,.2);
-    }
-
-    .anime-wallpaper-info {
-      padding: 14px;
-    }
-
-    .anime-wallpaper-info h3 {
-      margin: 0 0 6px;
-      color: white;
-      font-size: 16px;
-    }
-
-    .anime-wallpaper-info p {
-      margin: 0 0 12px;
-      color: #aab4ca;
-      font-size: 13px;
-    }
-
-    .anime-wallpaper-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .anime-wallpaper-actions button {
-      flex: 1;
-      min-width: 90px;
-      padding: 9px;
-      border: 1px solid rgba(255,255,255,.15);
-      border-radius: 9px;
-      background: #202944;
-      color: white;
-      cursor: pointer;
-    }
-
-    .anime-wallpaper-actions button:hover {
-      background: #176b58;
-    }
-
-    .anime-image-missing {
-      display: grid;
-      place-items: center;
-      height: 100%;
-      min-height: 130px;
-      padding: 15px;
-      color: #d3d9ec;
-      text-align: center;
-      font-size: 13px;
-    }
-
-    #anime-gallery-search {
-      width: 100%;
-      max-width: 420px;
-      padding: 12px;
-      border-radius: 10px;
-      border: 1px solid rgba(255,255,255,.2);
-      background: #101323;
-      color: white;
-      margin: 10px 0;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .anime-wallpaper-card,
-      .anime-wallpaper-image img,
-      .anime-wallpaper-image::after {
-        animation: none !important;
-        transition: none !important;
-      }
-    }
-  `;
-
-  document.head.appendChild(style);
-
-  function initGallery() {
-    const grid = document.getElementById("wallpaper-gallery-grid");
-    if (!grid) {
-      console.warn("SHINOBI : galerie introuvable.");
-      return;
-    }
-
-    const section = grid.closest(".panel") || grid.parentElement;
-
-    const tools = document.createElement("div");
-    tools.className = "anime-gallery-tools";
-
-    const search = document.createElement("input");
-    search.id = "anime-gallery-search";
-    search.type = "search";
-    search.placeholder = "Rechercher un wallpaper...";
-
-    const filters = document.createElement("div");
-    filters.className = "anime-gallery-tools";
-
-    const allButton = document.createElement("button");
-    allButton.textContent = "Toutes les collections";
-    allButton.classList.add("active");
-    filters.appendChild(allButton);
-
-    let activeCategory = "all";
-    let favoritesOnly = false;
-    let favorites = [];
-
-    try {
-      favorites = JSON.parse(
-        localStorage.getItem("shinobi007-favorites") || "[]"
-      );
-    } catch {
-      favorites = [];
-    }
-
-    categories.forEach(category => {
-      const button = document.createElement("button");
-      button.textContent = category.name;
-
-      button.addEventListener("click", () => {
-        activeCategory = category.id;
-        favoritesOnly = false;
-        updateFilters(button);
-        render();
-      });
-
-      filters.appendChild(button);
-    });
-
-    function updateFilters(activeButton) {
-      filters.querySelectorAll("button").forEach(button => {
-        button.classList.toggle("active", button === activeButton);
-      });
-    }
-
-    allButton.addEventListener("click", () => {
-      activeCategory = "all";
-      favoritesOnly = false;
-      updateFilters(allButton);
-      render();
-    });
+    const category = document.createElement("p");
+    category.textContent = wallpaper.categoryName;
 
     const favoriteButton = document.createElement("button");
-    favoriteButton.textContent = "♥ Mes favoris";
+    favoriteButton.type = "button";
+    favoriteButton.textContent = favorites.has(wallpaper.id)
+      ? "★ Favori"
+      : "☆ Ajouter aux favoris";
 
     favoriteButton.addEventListener("click", () => {
-      favoritesOnly = !favoritesOnly;
-      favoriteButton.classList.toggle("active", favoritesOnly);
-      render();
+      if (favorites.has(wallpaper.id)) {
+        favorites.delete(wallpaper.id);
+      } else {
+        favorites.add(wallpaper.id);
+      }
+
+      saveFavorites();
+      renderWallpapers();
     });
 
-    const randomButton = document.createElement("button");
-    randomButton.textContent = "✨ Découverte aléatoire";
+    const download = document.createElement("a");
+    download.href = wallpaper.image;
+    download.download = `${wallpaper.id}.jpg`;
+    download.textContent = "Télécharger";
+    
+    card.append(image, title, category, favoriteButton, download);
+    wallpaperGrid.appendChild(card);
+  });
+}
 
-    randomButton.addEventListener("click", () => {
-      const available = wallpapers.filter(item =>
-        activeCategory === "all" || item.category === activeCategory
-      );
+document.querySelectorAll(".gallery-filter").forEach(button => {
+  button.addEventListener("click", () => {
+    currentCategory = button.dataset.category || "all";
 
-      const chosen = available[
-        Math.floor(Math.random() * available.length)
-      ];
-
-      if (chosen) {
-        const card = grid.querySelector(
-          `[data-wallpaper-id="${chosen.id}"]`
-        );
-
-        if (card) {
-          card.scrollIntoView({ behavior: "smooth", block: "center" });
-          card.style.outline = "2px solid #00e6a0";
-          setTimeout(() => card.style.outline = "", 1800);
-        }
-      }
+    document.querySelectorAll(".gallery-filter").forEach(item => {
+      item.classList.remove("active");
     });
 
-    tools.append(favoriteButton, randomButton);
-    section.insertBefore(search, grid);
-    section.insertBefore(filters, grid);
-    section.insertBefore(tools, grid);
+    button.classList.add("active");
+    showFavoritesOnly = false;
+    renderWallpapers();
+  });
+});
 
-    grid.classList.add("anime-wallpaper-grid");
+if (wallpaperSearch) {
+  wallpaperSearch.addEventListener("input", renderWallpapers);
+}
 
-    function render() {
-      grid.innerHTML = "";
+const randomButton = document.getElementById("random-wallpaper");
 
-      const query = search.value.toLowerCase().trim();
+if (randomButton) {
+  randomButton.addEventListener("click", () => {
+    const available = wallpapers.filter(w =>
+      currentCategory === "all" || w.category === currentCategory
+    );
 
-      const results = wallpapers.filter(item => {
-        const matchesCategory =
-          activeCategory === "all" || item.category === activeCategory;
+    const choice = available[
+      Math.floor(Math.random() * available.length)
+    ];
 
-        const matchesSearch = item.title.toLowerCase().includes(query);
-
-        const matchesFavorite =
-          !favoritesOnly || favorites.includes(item.id);
-
-        return matchesCategory && matchesSearch && matchesFavorite;
-      });
-
-      results.forEach(item => {
-        const card = document.createElement("article");
-        card.className = "anime-wallpaper-card";
-        card.dataset.effect = item.effect;
-        card.dataset.wallpaperId = item.id;
-
-        const imageBox = document.createElement("div");
-        imageBox.className = "anime-wallpaper-image";
-
-        const img = document.createElement("img");
-        img.src = item.image;
-        img.alt = `Illustration anime originale : ${item.title}`;
-        img.loading = "lazy";
-
-        img.onerror = () => {
-          imageBox.innerHTML = "";
-          const missing = document.createElement("div");
-          missing.className = "anime-image-missing";
-          missing.textContent =
-            `Illustration à ajouter : ${item.image}`;
-          imageBox.appendChild(missing);
-        };
-
-        imageBox.appendChild(img);
-
-        const info = document.createElement("div");
-        info.className = "anime-wallpaper-info";
-
-        const title = document.createElement("h3");
-        title.textContent = item.title;
-
-        const category = categories.find(c => c.id === item.category);
-
-        const description = document.createElement("p");
-        description.textContent = category.name;
-
-        const actions = document.createElement("div");
-        actions.className = "anime-wallpaper-actions";
-
-        const download = document.createElement("button");
-        download.textContent = "Télécharger";
-        download.addEventListener("click", () => {
-          const link = document.createElement("a");
-          link.href = item.image;
-          link.download = `SHINOBI-007-${String(item.id).padStart(3,"0")}.jpg`;
-          link.click();
-        });
-
-        const favorite = document.createElement("button");
-        favorite.textContent = favorites.includes(item.id)
-          ? "♥ Favori"
-          : "♡ Favori";
-
-        favorite.addEventListener("click", () => {
-          if (favorites.includes(item.id)) {
-            favorites = favorites.filter(id => id !== item.id);
-          } else {
-            favorites.push(item.id);
-          }
-
-          localStorage.setItem(
-            "shinobi007-favorites",
-            JSON.stringify(favorites)
-          );
-
-          render();
-        });
-
-        actions.append(download, favorite);
-        info.append(title, description, actions);
-        card.append(imageBox, info);
-        grid.appendChild(card);
-      });
-
-      const oldMessage = section.querySelector(".anime-gallery-empty");
-      if (oldMessage) oldMessage.remove();
-
-      if (results.length === 0) {
-        const message = document.createElement("p");
-        message.className = "anime-gallery-empty";
-        message.textContent = "Aucun wallpaper trouvé.";
-        grid.after(message);
-      }
+    if (choice && selectedWallpaper) {
+      selectedWallpaper.textContent =
+        `Sélection aléatoire : ${choice.title}`;
     }
+  });
+}
 
-    search.addEventListener("input", render);
-    render();
-  }
+const favoritesButton = document.getElementById("show-favorites");
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initGallery);
-  } else {
-    initGallery();
-  }
-})();
+if (favoritesButton) {
+  favoritesButton.addEventListener("click", () => {
+    showFavoritesOnly = true;
+    renderWallpapers();
+  });
+}
+
+const allButton = document.getElementById("show-all-wallpapers");
+
+if (allButton) {
+  allButton.addEventListener("click", () => {
+    currentCategory = "all";
+    showFavoritesOnly = false;
+
+    document.querySelectorAll(".gallery-filter").forEach(button => {
+      button.classList.toggle(
+        "active",
+        (button.dataset.category || "all") === "all"
+      );
+    });
+
+    renderWallpapers();
+  });
+}
+
+renderWallpapers();
+
