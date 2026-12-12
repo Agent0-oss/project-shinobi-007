@@ -1,32 +1,21 @@
 
-/* =================================================
-   SHINOBI 007
-   MAGIC WORLD — ANIMATED BACKGROUND
-   Harry Potter × Anime × Secret Archives
-================================================= */
-
-:root {
-  --magic-green: #00d995;
-  --magic-light: #8affca;
-  --magic-gold: #c6a45e;
-  --magic-dark: #020805;
-}
-
-/* BASE DU MONDE */
+/* =========================================
+   SHINOBI 007 — MAGIC BACKGROUND
+   Animated Hogwarts Atmosphere
+========================================= */
 
 html {
-  min-height: 100%;
-  background: var(--magic-dark);
+  background: #020805;
 }
 
 body {
-  min-height: 100vh;
-  background: transparent !important;
+  position: relative;
   isolation: isolate;
-  color: #e8f5ed;
+  background: transparent !important;
+  overflow-x: hidden;
 }
 
-/* FOND MAGIQUE PRINCIPAL */
+/* FOND LUMINEUX */
 
 body::before {
   content: "";
@@ -36,19 +25,32 @@ body::before {
   pointer-events: none;
 
   background:
-    radial-gradient(ellipse at 50% 15%,
-      rgba(13, 75, 49, .8), transparent 48%),
-    radial-gradient(ellipse at 10% 85%,
-      rgba(0, 130, 80, .2), transparent 40%),
-    radial-gradient(ellipse at 90% 70%,
-      rgba(135, 105, 45, .13), transparent 35%),
-    linear-gradient(145deg,
-      #020805, #071b12, #020805);
+    radial-gradient(
+      ellipse at 50% 15%,
+      rgba(15, 83, 53, .65),
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at 10% 85%,
+      rgba(0, 160, 100, .18),
+      transparent 40%
+    ),
+    radial-gradient(
+      ellipse at 90% 65%,
+      rgba(173, 132, 65, .14),
+      transparent 35%
+    ),
+    linear-gradient(
+      145deg,
+      #020805,
+      #071b11,
+      #020805
+    );
 
-  animation: worldBreath 14s ease-in-out infinite alternate;
+  animation: magicAtmosphere 16s ease-in-out infinite alternate;
 }
 
-/* PARTICULES MAGIQUES */
+/* PARTICULES */
 
 body::after {
   content: "";
@@ -58,179 +60,122 @@ body::after {
   pointer-events: none;
 
   background-image:
-    radial-gradient(circle, rgba(138,255,202,.9) 1px, transparent 2px),
-    radial-gradient(circle, rgba(198,164,94,.8) 1px, transparent 2px),
-    radial-gradient(circle, rgba(0,217,149,.6) 2px, transparent 3px);
+    radial-gradient(circle, rgba(131,255,208,.9) 1px, transparent 2px),
+    radial-gradient(circle, rgba(197,164,94,.8) 1px, transparent 2px),
+    radial-gradient(circle, rgba(0,201,130,.7) 2px, transparent 3px);
 
   background-size:
-    110px 130px,
-    170px 190px,
+    100px 120px,
+    160px 180px,
     230px 250px;
 
   background-position:
     0 0,
-    45px 70px,
-    100px 30px;
+    40px 70px,
+    110px 35px;
 
-  animation: floatingMagic 28s linear infinite;
+  animation: magicParticles 35s linear infinite;
 }
 
-/* MOUVEMENT DU MONDE */
+/* MOUVEMENT DU FOND */
 
-@keyframes worldBreath {
+@keyframes magicAtmosphere {
   0% {
-    filter: brightness(.75);
     transform: scale(1);
+    filter: brightness(.8);
   }
 
   100% {
+    transform: scale(1.08);
     filter: brightness(1.2);
-    transform: scale(1.06);
   }
 }
 
-@keyframes floatingMagic {
+/* MOUVEMENT DES PARTICULES */
+
+@keyframes magicParticles {
   from {
     background-position:
       0 0,
-      45px 70px,
-      100px 30px;
+      40px 70px,
+      110px 35px;
   }
 
   to {
     background-position:
-      0 -500px,
-      45px -700px,
-      100px -900px;
+      0 -650px,
+      40px -800px,
+      110px -1000px;
   }
 }
 
-/* TITRES MAGIQUES */
-
-h1, h2, h3 {
-  text-shadow:
-    0 0 8px rgba(0,217,149,.35),
-    0 0 25px rgba(0,217,149,.15);
-}
-
-.magic-title {
-  color: var(--magic-gold);
-  text-shadow: 0 0 18px rgba(198,164,94,.6);
-}
-
-/* CARTES ET ARCHIVES */
+/* EFFET DE LUMIÈRE SUR LES CARTES */
 
 .card,
-.panel,
 .dashboard-card,
 .anime-card,
 .tool-card,
 .app-card {
-  background:
-    linear-gradient(145deg,
-      rgba(12, 31, 21, .94),
-      rgba(3, 12, 8, .94));
-
-  border: 1px solid rgba(0,217,149,.25);
-  border-radius: 16px;
-
-  box-shadow:
-    0 8px 30px rgba(0,0,0,.35),
-    inset 0 0 20px rgba(0,217,149,.025);
-
-  backdrop-filter: blur(12px);
-
-  transition:
-    transform .35s ease,
-    border-color .35s ease,
-    box-shadow .35s ease;
+  position: relative;
+  overflow: hidden;
 }
 
-/* SURVOL DES CARTES */
+.card::before,
+.dashboard-card::before,
+.anime-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
 
-.card:hover,
-.panel:hover,
-.dashboard-card:hover,
-.anime-card:hover,
-.tool-card:hover,
-.app-card:hover {
-  transform: translateY(-6px);
+  background: linear-gradient(
+    110deg,
+    transparent,
+    rgba(131,255,208,.09),
+    transparent
+  );
 
-  border-color: var(--magic-green);
-
-  box-shadow:
-    0 0 20px rgba(0,217,149,.18),
-    0 12px 35px rgba(0,0,0,.45);
+  transition: left .7s ease;
+  pointer-events: none;
 }
 
-/* LIENS */
-
-a {
-  transition: color .25s ease, text-shadow .25s ease;
+.card:hover::before,
+.dashboard-card:hover::before,
+.anime-card:hover::before {
+  left: 140%;
 }
 
-a:hover {
-  color: var(--magic-light);
-  text-shadow: 0 0 12px rgba(0,217,149,.5);
+/* TITRES LUMINEUX */
+
+h1 {
+  animation: titleGlow 4s ease-in-out infinite alternate;
 }
 
-/* BOUTONS */
+@keyframes titleGlow {
+  from {
+    text-shadow: 0 0 5px rgba(0,201,130,.2);
+  }
 
-button {
-  transition:
-    transform .25s ease,
-    box-shadow .25s ease,
-    border-color .25s ease;
+  to {
+    text-shadow:
+      0 0 12px rgba(0,201,130,.6),
+      0 0 30px rgba(0,201,130,.2);
+  }
 }
 
-button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 0 16px rgba(0,217,149,.25);
-}
-
-/* BARRE DE NAVIGATION */
-
-nav,
-.sidebar {
-  backdrop-filter: blur(15px);
-}
-
-/* IMAGES */
-
-img {
-  transition: filter .3s ease, transform .3s ease;
-}
-
-.anime-card img:hover {
-  filter: brightness(1.12);
-}
-
-/* SCROLLBAR */
-
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: #020805;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #087c53;
-  border-radius: 10px;
-}
-
-/* ACCESSIBILITÉ */
+/* RESPECT DU CONFORT VISUEL */
 
 @media (prefers-reduced-motion: reduce) {
   body::before,
-  body::after {
+  body::after,
+  h1 {
     animation: none;
   }
 
-  *,
-  *::before,
-  *::after {
-    transition-duration: .01ms !important;
+  *, *::before, *::after {
+    transition: none !important;
   }
 }
+
