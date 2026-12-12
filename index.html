@@ -4,98 +4,149 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PROJECT SHINOBI 007</title>
+<title>PROJECT SHINOBI // 007</title>
 
 <style>
-* {
-  box-sizing: border-box;
+:root {
+  --bg: #050807;
+  --panel: #0c1511;
+  --green: #00e68a;
+  --muted: #8ca69a;
+  --border: #183629;
 }
+
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
-  min-height: 100vh;
-  font-family: Arial, sans-serif;
-  color: #eafff3;
   background:
-    radial-gradient(circle at top, #174b35, #050908 65%);
+    radial-gradient(ellipse at top, #123426 0%, transparent 55%),
+    var(--bg);
+  color: #e8fff3;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
 }
 
 header {
-  padding: 22px 7%;
+  padding: 25px 7%;
+  border-bottom: 1px solid var(--border);
   display: flex;
   justify-content: space-between;
+  align-items: center;
   flex-wrap: wrap;
-  gap: 12px;
-  border-bottom: 1px solid #176b48;
-  color: #55e6a0;
-  letter-spacing: 2px;
-  font-size: 12px;
+  gap: 15px;
 }
 
-main {
-  max-width: 1000px;
-  margin: 75px auto;
-  padding: 25px;
-}
-
-.tag {
-  color: #55e6a0;
-  letter-spacing: 5px;
-  font-size: 12px;
-}
-
-h1 {
-  font-size: clamp(38px, 8vw, 76px);
-  margin: 15px 0;
-}
-
-h1 span {
-  color: #55e6a0;
-}
-
-.subtitle {
-  color: #a7c7b5;
-  letter-spacing: 2px;
+.logo {
+  color: var(--green);
+  font-weight: bold;
+  letter-spacing: 4px;
 }
 
 .status {
-  color: #55e6a0;
-  margin: 35px 0;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+main {
+  max-width: 1150px;
+  margin: auto;
+  padding: 45px 22px;
+}
+
+.hero {
+  padding: 45px 30px;
+  border: 1px solid var(--border);
+  background: linear-gradient(120deg, #10271c, #080d0a);
+  border-radius: 15px;
+  margin-bottom: 35px;
+}
+
+.hero small {
+  color: var(--green);
+  letter-spacing: 4px;
+}
+
+h1 {
+  font-size: clamp(35px, 7vw, 65px);
+  margin: 15px 0;
+  letter-spacing: 4px;
+}
+
+.hero p { color: var(--muted); }
+
+.clock {
+  color: var(--green);
+  font-size: 24px;
+  margin-top: 20px;
+}
+
+.section-title {
+  color: var(--green);
+  letter-spacing: 3px;
+  margin: 35px 0 18px;
 }
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 17px;
+}
+
+.card {
+  padding: 24px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  transition: .25s;
+  min-height: 145px;
+}
+
+.card:hover {
+  border-color: var(--green);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px #00e68a18;
+}
+
+.card .symbol {
+  font-size: 27px;
+}
+
+.card h3 { margin-bottom: 8px; }
+
+.card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
 }
 
 a {
-  display: block;
   text-decoration: none;
-  color: #eafff3;
-  background: #0b1711;
-  border: 1px solid #176b48;
-  padding: 23px;
-  transition: .2s;
+  color: inherit;
 }
 
-a:hover {
-  transform: translateY(-4px);
-  border-color: #55e6a0;
-  background: #10251a;
+.tools a {
+  display: inline-block;
+  margin: 7px;
+  padding: 12px 17px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--green);
+  font-size: 13px;
 }
 
-a strong {
-  display: block;
-  color: #55e6a0;
-  margin-bottom: 9px;
+.tools a:hover {
+  border-color: var(--green);
 }
 
 footer {
-  margin-top: 65px;
-  color: #638574;
+  text-align: center;
+  padding: 35px;
+  color: #557565;
   font-size: 11px;
-  letter-spacing: 2px;
+  letter-spacing: 3px;
 }
 </style>
 </head>
@@ -103,68 +154,153 @@ footer {
 <body>
 
 <header>
-  <div>MI6 // SHINOBI DIVISION</div>
-  <div>CLASSIFIED // 007</div>
+  <div class="logo">SHINOBI // 007</div>
+  <div class="status">SYSTEM ONLINE · PERSONAL PROJECT</div>
 </header>
 
 <main>
 
-  <div class="tag">TOP SECRET — PERSONNEL ACCESS</div>
+<section class="hero">
+  <small>WELCOME TO YOUR UNIVERSE</small>
+  <h1>PROJECT<br>SHINOBI</h1>
+  <p>Creative studio · Anime · Cinema · Music · Art</p>
+  <div class="clock" id="clock">00:00:00</div>
+  <p id="date"></p>
+</section>
 
-  <h1>PROJECT <span>SHINOBI</span></h1>
+<h2 class="section-title">01 // MY UNIVERSE</h2>
 
-  <p class="subtitle">
-    ANIME • CINEMA • MUSIC • CREATION
-  </p>
+<div class="grid">
 
-  <div class="status">
-    ● SYSTEM ONLINE — <span id="clock"></span>
-  </div>
+<a href="#portfolio">
+<div class="card">
+<div class="symbol">🎨</div>
+<h3>PORTFOLIO</h3>
+<p>Mes dessins, personnages et créations artistiques.</p>
+</div>
+</a>
 
-  <section class="grid">
+<a href="#studio">
+<div class="card">
+<div class="symbol">🎬</div>
+<h3>ANIMATION STUDIO</h3>
+<p>Mes projets de films, animation et réalisation.</p>
+</div>
+</a>
 
-    <a href="https://opentoonz.github.io/e/" target="_blank">
-      <strong>01 // ANIMATION</strong>
-      OpenToonz
-    </a>
+<a href="#anime">
+<div class="card">
+<div class="symbol">⛩️</div>
+<h3>ANIME LIBRARY</h3>
+<p>Ma bibliothèque personnelle d'animes.</p>
+</div>
+</a>
 
-    <a href="https://www.blender.org/" target="_blank">
-      <strong>02 // 3D STUDIO</strong>
-      Blender
-    </a>
+<a href="#music">
+<div class="card">
+<div class="symbol">🎵</div>
+<h3>MUSIC ROOM</h3>
+<p>Musique, inspirations et univers sonores.</p>
+</div>
+</a>
 
-    <a href="https://www.bandlab.com/" target="_blank">
-      <strong>03 // MUSIC LAB</strong>
-      BandLab
-    </a>
+<a href="#wallpapers">
+<div class="card">
+<div class="symbol">🌌</div>
+<h3>WALLPAPERS</h3>
+<p>Mes fonds d'écran et inspirations visuelles.</p>
+</div>
+</a>
 
-    <a href="https://github.com/" target="_blank">
-      <strong>04 // DEVELOPMENT</strong>
-      GitHub
-    </a>
+<a href="#projects">
+<div class="card">
+<div class="symbol">⚙️</div>
+<h3>PROJECTS</h3>
+<p>Mes idées, expériences et futurs projets.</p>
+</div>
+</a>
 
-    <a href="https://www.youtube.com/" target="_blank">
-      <strong>05 // ARCHIVES</strong>
-      YouTube
-    </a>
+</div>
 
-    <a href="https://clipchamp.com/" target="_blank">
-      <strong>06 // VIDEO EDITING</strong>
-      Clipchamp
-    </a>
+<section id="portfolio">
+<h2 class="section-title">02 // PORTFOLIO</h2>
+<div class="card">
+<h3>ARTISTIC ARCHIVE</h3>
+<p>Un espace pour présenter tes dessins et personnages.</p>
+<p>À compléter avec tes propres créations.</p>
+</div>
+</section>
 
-  </section>
+<section id="studio">
+<h2 class="section-title">03 // CREATIVE STUDIO</h2>
+<div class="card">
+<h3>FILM & ANIMATION</h3>
+<p>Préparation des scénarios, scènes, montages et animations.</p>
+</div>
+</section>
 
-  <footer>
-    MI6 SPECIAL PROJECTS // SHINOBI 007
-  </footer>
+<section id="anime">
+<h2 class="section-title">04 // ANIME LIBRARY</h2>
+<div class="card">
+<h3>MY ANIME COLLECTION</h3>
+<p>Ton futur catalogue personnel.</p>
+</div>
+</section>
+
+<section id="music">
+<h2 class="section-title">05 // MUSIC ROOM</h2>
+<div class="card">
+<h3>SOUND ARCHIVE</h3>
+<p>Un espace consacré à tes inspirations musicales.</p>
+</div>
+</section>
+
+<section id="wallpapers">
+<h2 class="section-title">06 // WALLPAPERS</h2>
+<div class="card">
+<h3>VISUAL COLLECTION</h3>
+<p>Une galerie pour tes fonds d'écran préférés.</p>
+</div>
+</section>
+
+<section id="projects">
+<h2 class="section-title">07 // PROJECT ARCHIVE</h2>
+<div class="card">
+<h3>CLASSIFIED PROJECTS</h3>
+<p>Les idées que tu souhaites développer.</p>
+</div>
+</section>
+
+<h2 class="section-title">08 // QUICK ACCESS</h2>
+<div class="tools">
+<a href="https://opentoonz.github.io/e/">OpenToonz</a>
+<a href="https://www.blender.org/">Blender</a>
+<a href="https://www.bandlab.com/">BandLab</a>
+<a href="https://github.com/">GitHub</a>
+<a href="https://www.youtube.com/">YouTube</a>
+<a href="https://www.canva.com/">Canva</a>
+</div>
 
 </main>
 
+<footer>
+PROJECT SHINOBI // 007 · PERSONAL CREATIVE UNIVERSE
+</footer>
+
 <script>
 function updateClock() {
+  const now = new Date();
+
   document.getElementById("clock").textContent =
-    new Date().toLocaleTimeString("fr-FR");
+    now.toLocaleTimeString("fr-FR");
+
+  document.getElementById("date").textContent =
+    now.toLocaleDateString("fr-FR", {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric"
+    });
 }
 
 updateClock();
@@ -173,3 +309,4 @@ setInterval(updateClock, 1000);
 
 </body>
 </html>
+
