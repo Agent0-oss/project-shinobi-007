@@ -1,32 +1,45 @@
 
-// SHINOBI 007 — Magic Effects
+/* SHINOBI 007 — Cinematic Atmosphere */
 
-const background = document.querySelector(".background-effects");
+document.addEventListener("DOMContentLoaded", () => {
+  const background = document.querySelector(".background-effects");
 
-if (background) {
-  // Petites particules lumineuses
-  for (let i = 0; i < 45; i++) {
-    const particle = document.createElement("span");
+  if (!background) return;
 
-    particle.className = "particle";
-    particle.style.left = Math.random() * 100 + "%";
-    particle.style.top = Math.random() * 100 + "%";
-    particle.style.animationDelay = Math.random() * 8 + "s";
-    particle.style.animationDuration = 5 + Math.random() * 8 + "s";
+  // Halo solaire
+  const sun = document.createElement("div");
+  sun.className = "sun-glow";
+  background.appendChild(sun);
 
-    background.appendChild(particle);
+  // Particules naturelles flottantes
+  for (let i = 0; i < 16; i++) {
+    const mote = document.createElement("span");
+
+    mote.className = "nature-mote";
+    mote.style.left = Math.random() * 100 + "%";
+    mote.style.top = Math.random() * 100 + "%";
+    mote.style.animationDelay = Math.random() * 12 + "s";
+    mote.style.animationDuration = 8 + Math.random() * 12 + "s";
+
+    background.appendChild(mote);
   }
-}
 
-// Petit effet lumineux au déplacement de la souris
-document.addEventListener("pointermove", (event) => {
-  document.documentElement.style.setProperty(
-    "--mouse-x",
-    event.clientX + "px"
-  );
+  // Lumière qui suit doucement le pointeur
+  let frame = null;
 
-  document.documentElement.style.setProperty(
-    "--mouse-y",
-    event.clientY + "px"
-  );
+  document.addEventListener("pointermove", event => {
+    if (frame) cancelAnimationFrame(frame);
+
+    frame = requestAnimationFrame(() => {
+      document.documentElement.style.setProperty(
+        "--mouse-x",
+        event.clientX + "px"
+      );
+
+      document.documentElement.style.setProperty(
+        "--mouse-y",
+        event.clientY + "px"
+      );
+    });
+  });
 });
