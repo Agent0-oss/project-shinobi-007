@@ -1,0 +1,236 @@
+
+/* =================================================
+   SHINOBI 007
+   MAGIC WORLD — ANIMATED BACKGROUND
+   Harry Potter × Anime × Secret Archives
+================================================= */
+
+:root {
+  --magic-green: #00d995;
+  --magic-light: #8affca;
+  --magic-gold: #c6a45e;
+  --magic-dark: #020805;
+}
+
+/* BASE DU MONDE */
+
+html {
+  min-height: 100%;
+  background: var(--magic-dark);
+}
+
+body {
+  min-height: 100vh;
+  background: transparent !important;
+  isolation: isolate;
+  color: #e8f5ed;
+}
+
+/* FOND MAGIQUE PRINCIPAL */
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: -20%;
+  z-index: -2;
+  pointer-events: none;
+
+  background:
+    radial-gradient(ellipse at 50% 15%,
+      rgba(13, 75, 49, .8), transparent 48%),
+    radial-gradient(ellipse at 10% 85%,
+      rgba(0, 130, 80, .2), transparent 40%),
+    radial-gradient(ellipse at 90% 70%,
+      rgba(135, 105, 45, .13), transparent 35%),
+    linear-gradient(145deg,
+      #020805, #071b12, #020805);
+
+  animation: worldBreath 14s ease-in-out infinite alternate;
+}
+
+/* PARTICULES MAGIQUES */
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background-image:
+    radial-gradient(circle, rgba(138,255,202,.9) 1px, transparent 2px),
+    radial-gradient(circle, rgba(198,164,94,.8) 1px, transparent 2px),
+    radial-gradient(circle, rgba(0,217,149,.6) 2px, transparent 3px);
+
+  background-size:
+    110px 130px,
+    170px 190px,
+    230px 250px;
+
+  background-position:
+    0 0,
+    45px 70px,
+    100px 30px;
+
+  animation: floatingMagic 28s linear infinite;
+}
+
+/* MOUVEMENT DU MONDE */
+
+@keyframes worldBreath {
+  0% {
+    filter: brightness(.75);
+    transform: scale(1);
+  }
+
+  100% {
+    filter: brightness(1.2);
+    transform: scale(1.06);
+  }
+}
+
+@keyframes floatingMagic {
+  from {
+    background-position:
+      0 0,
+      45px 70px,
+      100px 30px;
+  }
+
+  to {
+    background-position:
+      0 -500px,
+      45px -700px,
+      100px -900px;
+  }
+}
+
+/* TITRES MAGIQUES */
+
+h1, h2, h3 {
+  text-shadow:
+    0 0 8px rgba(0,217,149,.35),
+    0 0 25px rgba(0,217,149,.15);
+}
+
+.magic-title {
+  color: var(--magic-gold);
+  text-shadow: 0 0 18px rgba(198,164,94,.6);
+}
+
+/* CARTES ET ARCHIVES */
+
+.card,
+.panel,
+.dashboard-card,
+.anime-card,
+.tool-card,
+.app-card {
+  background:
+    linear-gradient(145deg,
+      rgba(12, 31, 21, .94),
+      rgba(3, 12, 8, .94));
+
+  border: 1px solid rgba(0,217,149,.25);
+  border-radius: 16px;
+
+  box-shadow:
+    0 8px 30px rgba(0,0,0,.35),
+    inset 0 0 20px rgba(0,217,149,.025);
+
+  backdrop-filter: blur(12px);
+
+  transition:
+    transform .35s ease,
+    border-color .35s ease,
+    box-shadow .35s ease;
+}
+
+/* SURVOL DES CARTES */
+
+.card:hover,
+.panel:hover,
+.dashboard-card:hover,
+.anime-card:hover,
+.tool-card:hover,
+.app-card:hover {
+  transform: translateY(-6px);
+
+  border-color: var(--magic-green);
+
+  box-shadow:
+    0 0 20px rgba(0,217,149,.18),
+    0 12px 35px rgba(0,0,0,.45);
+}
+
+/* LIENS */
+
+a {
+  transition: color .25s ease, text-shadow .25s ease;
+}
+
+a:hover {
+  color: var(--magic-light);
+  text-shadow: 0 0 12px rgba(0,217,149,.5);
+}
+
+/* BOUTONS */
+
+button {
+  transition:
+    transform .25s ease,
+    box-shadow .25s ease,
+    border-color .25s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 16px rgba(0,217,149,.25);
+}
+
+/* BARRE DE NAVIGATION */
+
+nav,
+.sidebar {
+  backdrop-filter: blur(15px);
+}
+
+/* IMAGES */
+
+img {
+  transition: filter .3s ease, transform .3s ease;
+}
+
+.anime-card img:hover {
+  filter: brightness(1.12);
+}
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #020805;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #087c53;
+  border-radius: 10px;
+}
+
+/* ACCESSIBILITÉ */
+
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  body::after {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: .01ms !important;
+  }
+}
