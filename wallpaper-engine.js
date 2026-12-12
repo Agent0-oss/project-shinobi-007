@@ -111,13 +111,7 @@ function renderWallpapers() {
 
       saveFavorites();
       renderWallpapers();
-    });
-
-    const download = document.createElement("a");
-    download.href = wallpaper.image;
-    download.download = `${wallpaper.id}.jpg`;
-    download.textContent = "Télécharger";
-    
+    });    
     card.append(image, title, category, favoriteButton, download);
     wallpaperGrid.appendChild(card);
   });
