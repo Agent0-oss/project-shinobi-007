@@ -2,311 +2,33 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PROJECT SHINOBI // 007</title>
-
-<style>
-:root {
-  --bg: #050807;
-  --panel: #0c1511;
-  --green: #00e68a;
-  --muted: #8ca69a;
-  --border: #183629;
-}
-
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  background:
-    radial-gradient(ellipse at top, #123426 0%, transparent 55%),
-    var(--bg);
-  color: #e8fff3;
-  font-family: Arial, sans-serif;
-  min-height: 100vh;
-}
-
-header {
-  padding: 25px 7%;
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
-}
-
-.logo {
-  color: var(--green);
-  font-weight: bold;
-  letter-spacing: 4px;
-}
-
-.status {
-  color: var(--muted);
-  font-size: 12px;
-  letter-spacing: 2px;
-}
-
-main {
-  max-width: 1150px;
-  margin: auto;
-  padding: 45px 22px;
-}
-
-.hero {
-  padding: 45px 30px;
-  border: 1px solid var(--border);
-  background: linear-gradient(120deg, #10271c, #080d0a);
-  border-radius: 15px;
-  margin-bottom: 35px;
-}
-
-.hero small {
-  color: var(--green);
-  letter-spacing: 4px;
-}
-
-h1 {
-  font-size: clamp(35px, 7vw, 65px);
-  margin: 15px 0;
-  letter-spacing: 4px;
-}
-
-.hero p { color: var(--muted); }
-
-.clock {
-  color: var(--green);
-  font-size: 24px;
-  margin-top: 20px;
-}
-
-.section-title {
-  color: var(--green);
-  letter-spacing: 3px;
-  margin: 35px 0 18px;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 17px;
-}
-
-.card {
-  padding: 24px;
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  transition: .25s;
-  min-height: 145px;
-}
-
-.card:hover {
-  border-color: var(--green);
-  transform: translateY(-4px);
-  box-shadow: 0 8px 25px #00e68a18;
-}
-
-.card .symbol {
-  font-size: 27px;
-}
-
-.card h3 { margin-bottom: 8px; }
-
-.card p {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.5;
-}
-
-a {
-  text-decoration: none;
-  color: inherit;
-}
-
-.tools a {
-  display: inline-block;
-  margin: 7px;
-  padding: 12px 17px;
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  color: var(--green);
-  font-size: 13px;
-}
-
-.tools a:hover {
-  border-color: var(--green);
-}
-
-footer {
-  text-align: center;
-  padding: 35px;
-  color: #557565;
-  font-size: 11px;
-  letter-spacing: 3px;
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SHINOBI 007</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-<header>
-  <div class="logo">SHINOBI // 007</div>
-  <div class="status">SYSTEM ONLINE · PERSONAL PROJECT</div>
-</header>
+  <div class="background-effects"></div>
 
-<main>
+  <header class="topbar">
+    <a class="logo" href="index.html">SHINOBI <span>007</span></a>
+    <a class="menu-link" href="universe.html">ENTRER DANS L'UNIVERS ↗</a>
+  </header>
 
-<section class="hero">
-  <small>WELCOME TO YOUR UNIVERSE</small>
-  <h1>PROJECT<br>SHINOBI</h1>
-  <p>Creative studio · Anime · Cinema · Music · Art</p>
-  <div class="clock" id="clock">00:00:00</div>
-  <p id="date"></p>
-</section>
+  <main class="hero">
+    <p class="eyebrow">PERSONAL CREATIVE UNIVERSE</p>
+    <h1>CREATE YOUR<br><span>OWN WORLD.</span></h1>
+    <p class="intro">
+      Un espace personnel consacré à la création,
+      au cinéma, à l'animation et à la musique.
+    </p>
+    <a class="main-button" href="universe.html">ACCÉDER À SHINOBI 007</a>
+    <div class="hero-line"></div>
+    <p class="signature">AN ORIGINAL CREATIVE PROJECT — 007</p>
+  </main>
 
-<h2 class="section-title">01 // MY UNIVERSE</h2>
-
-<div class="grid">
-
-<a href="#portfolio">
-<div class="card">
-<div class="symbol">🎨</div>
-<h3>PORTFOLIO</h3>
-<p>Mes dessins, personnages et créations artistiques.</p>
-</div>
-</a>
-
-<a href="#studio">
-<div class="card">
-<div class="symbol">🎬</div>
-<h3>ANIMATION STUDIO</h3>
-<p>Mes projets de films, animation et réalisation.</p>
-</div>
-</a>
-
-<a href="#anime">
-<div class="card">
-<div class="symbol">⛩️</div>
-<h3>ANIME LIBRARY</h3>
-<p>Ma bibliothèque personnelle d'animes.</p>
-</div>
-</a>
-
-<a href="#music">
-<div class="card">
-<div class="symbol">🎵</div>
-<h3>MUSIC ROOM</h3>
-<p>Musique, inspirations et univers sonores.</p>
-</div>
-</a>
-
-<a href="#wallpapers">
-<div class="card">
-<div class="symbol">🌌</div>
-<h3>WALLPAPERS</h3>
-<p>Mes fonds d'écran et inspirations visuelles.</p>
-</div>
-</a>
-
-<a href="#projects">
-<div class="card">
-<div class="symbol">⚙️</div>
-<h3>PROJECTS</h3>
-<p>Mes idées, expériences et futurs projets.</p>
-</div>
-</a>
-
-</div>
-
-<section id="portfolio">
-<h2 class="section-title">02 // PORTFOLIO</h2>
-<div class="card">
-<h3>ARTISTIC ARCHIVE</h3>
-<p>Un espace pour présenter tes dessins et personnages.</p>
-<p>À compléter avec tes propres créations.</p>
-</div>
-</section>
-
-<section id="studio">
-<h2 class="section-title">03 // CREATIVE STUDIO</h2>
-<div class="card">
-<h3>FILM & ANIMATION</h3>
-<p>Préparation des scénarios, scènes, montages et animations.</p>
-</div>
-</section>
-
-<section id="anime">
-<h2 class="section-title">04 // ANIME LIBRARY</h2>
-<div class="card">
-<h3>MY ANIME COLLECTION</h3>
-<p>Ton futur catalogue personnel.</p>
-</div>
-</section>
-
-<section id="music">
-<h2 class="section-title">05 // MUSIC ROOM</h2>
-<div class="card">
-<h3>SOUND ARCHIVE</h3>
-<p>Un espace consacré à tes inspirations musicales.</p>
-</div>
-</section>
-
-<section id="wallpapers">
-<h2 class="section-title">06 // WALLPAPERS</h2>
-<div class="card">
-<h3>VISUAL COLLECTION</h3>
-<p>Une galerie pour tes fonds d'écran préférés.</p>
-</div>
-</section>
-
-<section id="projects">
-<h2 class="section-title">07 // PROJECT ARCHIVE</h2>
-<div class="card">
-<h3>CLASSIFIED PROJECTS</h3>
-<p>Les idées que tu souhaites développer.</p>
-</div>
-</section>
-
-<h2 class="section-title">08 // QUICK ACCESS</h2>
-<div class="tools">
-<a href="https://opentoonz.github.io/e/">OpenToonz</a>
-<a href="https://www.blender.org/">Blender</a>
-<a href="https://www.bandlab.com/">BandLab</a>
-<a href="https://github.com/">GitHub</a>
-<a href="https://www.youtube.com/">YouTube</a>
-<a href="https://www.canva.com/">Canva</a>
-</div>
-
-</main>
-
-<footer>
-PROJECT SHINOBI // 007 · PERSONAL CREATIVE UNIVERSE
-</footer>
-
-<script>
-function updateClock() {
-  const now = new Date();
-
-  document.getElementById("clock").textContent =
-    now.toLocaleTimeString("fr-FR");
-
-  document.getElementById("date").textContent =
-    now.toLocaleDateString("fr-FR", {
-      weekday: "long",
-      day: "numeric",
-      month: "long",
-      year: "numeric"
-    });
-}
-
-updateClock();
-setInterval(updateClock, 1000);
-</script>
-
+  <script src="magic-effects.js"></script>
 </body>
 </html>
 
